@@ -35,13 +35,27 @@ function LandingPage() {
         analyserRef.current.getByteFrequencyData(dataArray);
         
         // Detectar soplido (frecuencias altas con volumen considerable)
+        // Calcular el volumen promedio general
         let sum = 0;
         for (let i = 0; i < bufferLength; i++) {
           sum += dataArray[i];
         }
         const average = sum / bufferLength;
         
-        if (average > 40) { // Umbral de detección
+        // Calcular el pico máximo
+        const max = Math.max(...dataArray);
+        
+        // Detectar frecuencias bajas típicas del soplido
+        let lowFreqSum = 0;
+        const lowFreqRange = Math.floor(bufferLength * 0.3); // Primeros 30% de frecuencias
+        for (let i = 0; i < lowFreqRange; i++) {
+          lowFreqSum += dataArray[i];
+        }
+        const lowFreqAverage = lowFreqSum / lowFreqRange;
+        
+        // Requerir que tanto el promedio como las frecuencias bajas sean altas
+        // Y que haya un pico significativo
+        if (average > 70 && lowFreqAverage > 80 && max > 120) { // Umbrales más altos y estrictos
           setCandlesLit(false);
           setBlowDetected(true);
           stopListening();
@@ -556,17 +570,111 @@ function LandingPage() {
                 }}>
                   ¡Feliz Cumpleaños Yani!
                 </h2>
+                
+                {/* Ramo de flores hermoso */}
+                <div style={{
+                  fontSize: '100px',
+                  margin: '2rem 0',
+                  animation: 'bouquetGrow 1.5s ease-out',
+                  filter: 'drop-shadow(0 10px 25px rgba(118, 75, 162, 0.4))',
+                  position: 'relative'
+                }}>
+                  💐
+                  <div style={{
+                    position: 'absolute',
+                    top: '-20px',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    fontSize: '40px',
+                    animation: 'floralSpread 1s ease-out 0.5s both'
+                  }}>
+                    <span style={{ display: 'inline-block', animation: 'floatPetal 3s ease-in-out infinite', animationDelay: '0s' }}>🌸</span>
+                    <span style={{ display: 'inline-block', animation: 'floatPetal 3s ease-in-out infinite', animationDelay: '0.2s' }}>🌺</span>
+                    <span style={{ display: 'inline-block', animation: 'floatPetal 3s ease-in-out infinite', animationDelay: '0.4s' }}>🌷</span>
+                    <span style={{ display: 'inline-block', animation: 'floatPetal 3s ease-in-out infinite', animationDelay: '0.6s' }}>🌻</span>
+                    <span style={{ display: 'inline-block', animation: 'floatPetal 3s ease-in-out infinite', animationDelay: '0.8s' }}>🏵️</span>
+                  </div>
+                  <div style={{
+                    position: 'absolute',
+                    bottom: '-10px',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    fontSize: '35px',
+                    animation: 'floralSpread 1s ease-out 0.7s both'
+                  }}>
+                    <span style={{ display: 'inline-block', animation: 'floatPetal 3s ease-in-out infinite', animationDelay: '0.3s' }}>🌹</span>
+                    <span style={{ display: 'inline-block', animation: 'floatPetal 3s ease-in-out infinite', animationDelay: '0.5s' }}>💮</span>
+                    <span style={{ display: 'inline-block', animation: 'floatPetal 3s ease-in-out infinite', animationDelay: '0.7s' }}>🌼</span>
+                  </div>
+                  {/* Hojas verdes */}
+                  <div style={{
+                    position: 'absolute',
+                    bottom: '0',
+                    left: '20%',
+                    fontSize: '30px',
+                    animation: 'leafGrow 1s ease-out 0.9s both'
+                  }}>
+                    🍃
+                  </div>
+                  <div style={{
+                    position: 'absolute',
+                    bottom: '0',
+                    right: '20%',
+                    fontSize: '30px',
+                    animation: 'leafGrow 1s ease-out 1s both',
+                    transform: 'scaleX(-1)'
+                  }}>
+                    🍃
+                  </div>
+                  {/* Brillos */}
+                  <div style={{
+                    position: 'absolute',
+                    top: '10%',
+                    right: '10%',
+                    fontSize: '25px',
+                    animation: 'sparkleFloat 2s ease-in-out infinite'
+                  }}>
+                    ✨
+                  </div>
+                  <div style={{
+                    position: 'absolute',
+                    top: '20%',
+                    left: '5%',
+                    fontSize: '20px',
+                    animation: 'sparkleFloat 2s ease-in-out infinite',
+                    animationDelay: '0.5s'
+                  }}>
+                    💫
+                  </div>
+                  <div style={{
+                    position: 'absolute',
+                    bottom: '30%',
+                    right: '5%',
+                    fontSize: '22px',
+                    animation: 'sparkleFloat 2s ease-in-out infinite',
+                    animationDelay: '1s'
+                  }}>
+                    ⭐
+                  </div>
+                </div>
+
                 <p style={{
                   fontSize: '1.3rem',
                   color: '#f5576c',
                   fontWeight: 'bold',
-                  marginBottom: '1.5rem'
+                  marginBottom: '1rem'
                 }}>
                   ¡Que se cumplan todos tus deseos! ✨💜
                 </p>
-                <div style={{ fontSize: '60px', marginBottom: '1rem' }}>
-                  🎂🌸💝🦋
-                </div>
+                <p style={{
+                  fontSize: '1.1rem',
+                  color: '#764ba2',
+                  fontStyle: 'italic',
+                  marginBottom: '1.5rem'
+                }}>
+                  Aquí están tus flores, tan hermosas como tú 🌸
+                </p>
+               
                 <button
                   onClick={() => {
                     setShowCake(false);
@@ -631,7 +739,7 @@ function LandingPage() {
           fontWeight: 'bold',
           letterSpacing: '1px'
         }}>
-          Yani Riveras
+          Yani Vasquez Jimenez
         </h1>
 
         {/* Mensaje de cumpleaños */}
@@ -877,6 +985,55 @@ function LandingPage() {
           }
           100% {
             transform: scale(1) rotate(0deg);
+            opacity: 1;
+          }
+        }
+        
+        /* Dispersión floral */
+        @keyframes floralSpread {
+          0% {
+            transform: translateX(-50%) scale(0);
+            opacity: 0;
+          }
+          60% {
+            transform: translateX(-50%) scale(1.1);
+          }
+          100% {
+            transform: translateX(-50%) scale(1);
+            opacity: 1;
+          }
+        }
+        
+        /* Flotación de pétalos */
+        @keyframes floatPetal {
+          0%, 100% {
+            transform: translateY(0) rotate(0deg);
+          }
+          50% {
+            transform: translateY(-10px) rotate(5deg);
+          }
+        }
+        
+        /* Crecimiento de hojas */
+        @keyframes leafGrow {
+          0% {
+            transform: scale(0) rotate(-90deg);
+            opacity: 0;
+          }
+          100% {
+            transform: scale(1) rotate(0deg);
+            opacity: 1;
+          }
+        }
+        
+        /* Flotación de brillos */
+        @keyframes sparkleFloat {
+          0%, 100% {
+            transform: translateY(0) scale(1);
+            opacity: 0.6;
+          }
+          50% {
+            transform: translateY(-15px) scale(1.3);
             opacity: 1;
           }
         }
