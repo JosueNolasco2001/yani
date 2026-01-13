@@ -55,7 +55,7 @@ function LandingPage() {
         
         // Requerir que tanto el promedio como las frecuencias bajas sean altas
         // Y que haya un pico significativo
-        if (average > 70 && lowFreqAverage > 80 && max > 120) { // Umbrales más altos y estrictos
+        if (average > 50 && lowFreqAverage > 60 && max > 90) { // Umbrales más altos y estrictos
           setCandlesLit(false);
           setBlowDetected(true);
           stopListening();
